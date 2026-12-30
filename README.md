@@ -1,138 +1,122 @@
 ### 📊 Enterprise Sales Analytics Dashboard
+
 <p align="center">
-  <a href="https://github.com/asgeek96/Sales-Analytics-PowerBI">
+  <a href="https://github.com/asgeek96/sales-analytics-dashboard">
     <img width="900" alt="Enterprise Sales Analytics Dashboard" src="https://github.com/user-attachments/assets/3d4e281c-f1f3-4009-9f38-6a6e45adc9d9">
   </a>
 </p>
-2-page Power BI dashboard analysing $12.6M sales, $1.47M profit & 25K orders across regions and product categories  
-**DAX:** Total Sales, Total Profit, Profit Margin, Sales LY, Sales YoY %, Date Table for time intelligence  
-**Key Finding:** 51.5% YoY growth recorded; Central region leads sales — yet certain high-revenue products run below-average margins  
-Scatter plot (Sales vs Profit), Top 10 product ranking, interactive Year/Region/Category slicers  
 
-🔗 [View Project](https://github.com/asgeek96/Sales-Analytics-PowerBI) · 📖 [Read Case Study](https://github.com/asgeek96/sales-analytics-dashboard/blob/9a4c3863a0cfb8e009c13cdf678d270bf606e813/retail-data-warehouse/docs/case-study.md)
+An end-to-end sales analytics project built with **SQL Server, SSIS and Power BI**. The project uses a dedicated SQL Server database and a separate SSIS ETL package to prepare source data for reporting.
 
----
+The 2-page Power BI dashboard analyses **$12.6M in sales, $1.47M in profit and 25K orders** across regions and product categories.
 
-## 🎯 Business Problem
+**DAX measures:** Total Sales, Total Profit, Profit Margin, Sales Last Year and Sales YoY % with a Date Table for time intelligence.
 
-Retail businesses often struggle with:
+**Key findings:** The dataset shows 51.5% year-over-year sales growth. The Central region leads in sales, while some high-revenue products have below-average profit margins.
 
-* Understanding sales trends over time
-* Identifying profitable products
-* Analyzing regional performance
-
-👉 This dashboard solves these challenges by providing **interactive and visual insights**.
+🔗 [View Project](https://github.com/asgeek96/sales-analytics-dashboard) · 📖 [Read Case Study](https://github.com/asgeek96/sales-analytics-dashboard/blob/main/retail-data-warehouse/docs/case-study.md)
 
 ---
 
-## ⚙️ Tech Stack
+## End-to-End Data Pipeline
 
-* Power BI
-* DAX (Data Analysis Expressions)
-* Excel (Data Source)
+```text
+Source data (Excel / CSV)
+        |
+        v
+SSIS ETL package
+(Extract, transform and load)
+        |
+        v
+Dedicated SQL Server database
+        |
+        v
+Power BI data model and reports
+```
 
----
+The project has its own SQL Server database and SSIS package. The pipeline prepares source data for analysis, while Power BI provides the data model, DAX calculations, interactive reports and business insights.
 
-## 📊 Dashboard Features
+## Business Problem
 
-### 📌 Executive Overview
+Retail businesses need to understand sales trends, identify profitable products and compare regional performance. This dashboard brings these measures together in an interactive report.
 
-* Total Sales → $12.6M
+## Tech Stack
 
-* Total Profit → $1.47M
+- SQL Server — dedicated project database
+- SSIS — separate ETL package
+- Power BI Desktop
+- DAX (Data Analysis Expressions)
+- Excel / CSV source data
 
-* Profit Margin → 11.6%
+## Dashboard Features
 
-* YoY Growth → 51.5%
+### Executive Overview
 
-* Total Orders → 25K
+- Total Sales: $12.6M
+- Total Profit: $1.47M
+- Profit Margin: 11.6%
+- YoY Growth: 51.5%
+- Total Orders: 25K
+- Yearly sales and profit trends
 
-* Sales Trend (Yearly)
+### Detailed Analysis
 
-* Profit Trend (Yearly)
+- Sales by region
+- Top 10 products
+- Sales vs. Profit scatter analysis
+- Interactive Year, Region and Category slicers
 
----
+## Key Insights
 
-### 📌 Detailed Analysis
+- The Central region contributes the highest sales in the dataset.
+- Certain products generate high revenue but comparatively low profit.
+- The dataset records 51.5% year-over-year sales growth.
 
-* Sales by Region
-* Top 10 Products
-* Sales vs Profit (Scatter Analysis)
-* Interactive slicers (Year, Region, Category)
-
----
-
-## 📈 Key Insights
-
-* Central region contributes highest sales
-* Certain products generate high revenue but low profit
-* Strong YoY growth indicates business expansion
-
----
-
-## 🧠 DAX Measures
+## DAX Measures
 
 ```DAX
 Total Sales = SUM(Fact_Orders[Sales])
 Total Profit = SUM(Fact_Orders[Profit])
 Total Orders = DISTINCTCOUNT(Fact_Orders[OrderID])
-
 Sales LY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(DateTable[Date]))
 Sales YoY % = DIVIDE([Total Sales] - [Sales LY], [Sales LY])
-
 Profit Margin = DIVIDE([Total Profit], [Total Sales])
 ```
 
----
-
-## 📸 Dashboard Preview
+## Dashboard Preview
 
 ### Executive Dashboard
 
-<img width="1001" height="568" alt="image" src="https://github.com/user-attachments/assets/3d4e281c-f1f3-4009-9f38-6a6e45adc9d9" />
+<img width="1001" height="568" alt="Executive Sales Dashboard" src="https://github.com/user-attachments/assets/3d4e281c-f1f3-4009-9f38-6a6e45adc9d9" />
 
 ### Detailed Analysis
 
-<img width="998" height="567" alt="image" src="https://github.com/user-attachments/assets/e73a1d39-3b27-4510-a169-7f2fb50ee237" />
+<img width="998" height="567" alt="Detailed Sales Analysis" src="https://github.com/user-attachments/assets/e73a1d39-3b27-4510-a169-7f2fb50ee237" />
 
----
+## Project Structure
 
-## 📁 Project Structure
-
-```bash
+```text
 Sales-Analytics-PowerBI/
-│
-├── dashboard/     # Power BI files & screenshots
+├── dashboard/     # Power BI files and screenshots
 ├── data/          # Source dataset
-├── docs/          # Relationships & measures
-│
+├── docs/          # Case study, relationships and measures
 └── README.md
 ```
 
----
+## How to Use
 
-## 🚀 How to Use
+1. Clone this repository.
+2. Open the Power BI `.pbix` file in Power BI Desktop.
+3. Explore the report using the interactive slicers.
 
-1. Clone this repository
-2. Open `.pbix` file in Power BI Desktop
-3. Explore dashboard with slicers
+## Skills Demonstrated
 
----
+- SQL Server database use in an analytics pipeline
+- SSIS ETL package development
+- Power BI data modelling and report development
+- DAX measures and time intelligence
+- Interactive visualisation and business storytelling
 
-## 💡 Learnings
+## Dataset Note
 
-* Data modeling using relationships
-* Writing DAX measures
-* Building interactive dashboards
-* Business storytelling with data
-
----
-
-## 🎯 Key Highlights
-
-* Multi-page dashboard
-* Advanced visualization (Scatter Plot)
-* Real-world business use case
-* Clean UI/UX design
-
----
+The figures and findings describe the dataset used in this portfolio project; they should not be interpreted as results from a named real-world retailer.
